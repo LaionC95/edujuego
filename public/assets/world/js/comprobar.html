@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Comprobacion de archivos - EduJuego World</title>
+<style>
+ body{font-family:Segoe UI,system-ui,sans-serif;background:#F2F7FE;color:#12263F;padding:30px;max-width:640px;margin:0 auto}
+ h1{font-size:20px} li{margin:8px 0;font-size:15px}
+ .ok{color:#1D6F42} .bad{color:#B02A37;font-weight:700}
+ code{background:#fff;padding:2px 6px;border-radius:5px}
+</style></head><body>
+<h1>Comprobacion de archivos de EduJuego World</h1>
+<p>Abrir esta pagina desde el navegador. Verifica que cada pieza este en su sitio.</p>
+<ul id="lista"></ul>
+<p><small>Borrar este archivo cuando termines.</small></p>
+<script>
+var archivos = [
+  ['Three.js',   '../../vendor/three/three.min.js'],
+  ['net.js',     'net.js'],
+  ['campus.js',  'campus.js'],
+  ['avatar.js',  'avatar.js'],
+  ['world.js',   'world.js'],
+  ['world.css',  '../css/world.css'],
+  ['Font Awesome', '../../vendor/fontawesome/css/all.min.css']
+];
+var lista = document.getElementById('lista');
+archivos.forEach(function (item) {
+  var li = document.createElement('li');
+  li.textContent = item[0] + ': comprobando...';
+  lista.appendChild(li);
+  fetch(item[1], { method: 'HEAD' })
+    .then(function (r) {
+      li.className = r.ok ? 'ok' : 'bad';
+      li.textContent = item[0] + ': ' + (r.ok ? 'correcto (' + r.status + ')' : 'FALTA (' + r.status + ')');
+    })
+    .catch(function () {
+      li.className = 'bad';
+      li.textContent = item[0] + ': FALTA (no se pudo pedir)';
+    });
+});
+var li = document.createElement('li');
+lista.appendChild(li);
+try {
+  var c = document.createElement('canvas');
+  var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+  li.className = gl ? 'ok' : 'bad';
+  li.textContent = 'WebGL: ' + (gl ? 'disponible' : 'NO DISPONIBLE en este navegador');
+} catch (e) { li.className = 'bad'; li.textContent = 'WebGL: NO DISPONIBLE'; }
+</script>
+</body></html>
